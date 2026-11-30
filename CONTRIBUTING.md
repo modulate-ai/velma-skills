@@ -7,7 +7,7 @@ New skills and fixes are welcome. Each skill is one folder at the repo root.
 1. Create `my-skill/` with a `SKILL.md`. The folder name must equal the `name` in its front matter.
 2. Keep `SKILL.md` under 500 lines. Put endpoint detail in `references/` so it loads only when needed.
 3. Write the `description` so an agent knows exactly when to use it (under 1,024 characters).
-4. Only use public Modulate endpoints from https://docs.modulate.ai. Never put an API key, a real recording of a person, or private data in the repo.
+4. Only use public Modulate endpoints from https://docs.modulate.ai?utm_source=github&utm_medium=repo&utm_campaign=infrasity_m2_repo3. Never put an API key, a real recording of a person, or private data in the repo.
 5. Add `evals/trigger_prompts.json` with prompts that should and should not load the skill.
 6. Validate it:
 

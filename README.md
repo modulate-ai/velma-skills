@@ -6,7 +6,7 @@
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-spec%20valid-brightgreen.svg)](https://agentskills.io/specification)
 [![curl only](https://img.shields.io/badge/runs%20on-curl-black.svg)](https://curl.se)
 
-Agent Skills that give your AI agent [Modulate's Velma](https://docs.modulate.ai) voice AI. Ask it "is this voice fake?", "is this song AI-made?", "remove personal data from this call" or "transcribe this meeting", and it calls the Velma API for you.
+Agent Skills that give your AI agent [Modulate's Velma](https://docs.modulate.ai?utm_source=github&utm_medium=repo&utm_campaign=infrasity_m2_repo3) voice AI. Ask it "is this voice fake?", "is this song AI-made?", "remove personal data from this call" or "transcribe this meeting", and it calls the Velma API for you.
 
 A skill is a folder of plain markdown that an agent reads. There is no server to run and nothing to host. The agent follows the instructions and runs `curl`.
 
@@ -26,24 +26,24 @@ Prefer typed tools to shell commands? The companion [Velma MCP server](https://g
 
 | Job | Endpoint | Reference |
 | - | - | - |
-| Is this voice fake, cloned or AI-generated? | `POST /api/velma-2-synthetic-voice-detection-batch` | [Deepfake Detection](https://docs.modulate.ai/api-reference/svd/batch) |
-| Is this music AI-made? | `POST /api/velma-2-ai-music-detection-batch` | [AI Music Detection](https://docs.modulate.ai/api-reference/ai-music-detection/batch) |
-| Remove personal data (PII/PHI) from a recording | `POST /api/velma-2-pii-phi-redaction-batch` | [PII/PHI Redaction](https://docs.modulate.ai/api-reference/redaction/batch) |
-| Transcribe a call, with speakers, emotion, accent | `POST /api/velma-2-stt-batch` | [Transcription](https://docs.modulate.ai/api-reference/stt/batch) |
-| Summarise a conversation, find topics and behaviours | `POST /api/velma-2-batch` | [Velma Triage](https://docs.modulate.ai/api-reference/velma/batch) |
-| Classify the emotional tone of a recording | `POST /api/velma-2-emotion-batch` | [Emotion Detection](https://docs.modulate.ai/api-reference/emotion/batch) |
-| Classify the speaker's accent | `POST /api/velma-2-accent-batch` | [Accent Detection](https://docs.modulate.ai/api-reference/accent/batch) |
-| Identify the spoken language | `POST /api/velma-2-language-detection-batch` | [Language Detection](https://docs.modulate.ai/api-reference/language-detection/batch) |
-| Find non-speech sound events (applause, dog bark, glass shattering) | `POST /api/velma-2-audio-event-classifier` | [Audio Event Detection](https://docs.modulate.ai/api-reference/audio-event-detection/batch) |
-| Tell music from speech, frame by frame | `POST /api/velma-2-music-detection-batch` | [Music Detection](https://docs.modulate.ai/api-reference/music-detection/batch) |
-| Fast English transcription, optional medical terms | `POST /api/velma-2-stt-batch-english-vfast` | [English Fast Transcription](https://docs.modulate.ai/api-reference/stt/batch-english-vfast) |
-| Fast multilingual transcription | `POST /api/velma-2-stt-batch-multilingual-vfast` | [Multilingual Fast Transcription](https://docs.modulate.ai/api-reference/stt/batch-multilingual-vfast) |
+| Is this voice fake, cloned or AI-generated? | `POST /api/velma-2-synthetic-voice-detection-batch` | [Deepfake Detection](https://docs.modulate.ai/api-reference/svd/batch?utm_source=github&utm_medium=repo&utm_campaign=infrasity_m2_repo3) |
+| Is this music AI-made? | `POST /api/velma-2-ai-music-detection-batch` | [AI Music Detection](https://docs.modulate.ai/api-reference/ai-music-detection/batch?utm_source=github&utm_medium=repo&utm_campaign=infrasity_m2_repo3) |
+| Remove personal data (PII/PHI) from a recording | `POST /api/velma-2-pii-phi-redaction-batch` | [PII/PHI Redaction](https://docs.modulate.ai/api-reference/redaction/batch?utm_source=github&utm_medium=repo&utm_campaign=infrasity_m2_repo3) |
+| Transcribe a call, with speakers, emotion, accent | `POST /api/velma-2-stt-batch` | [Transcription](https://docs.modulate.ai/api-reference/stt/batch?utm_source=github&utm_medium=repo&utm_campaign=infrasity_m2_repo3) |
+| Summarise a conversation, find topics and behaviours | `POST /api/velma-2-batch` | [Velma Triage](https://docs.modulate.ai/api-reference/velma/batch?utm_source=github&utm_medium=repo&utm_campaign=infrasity_m2_repo3) |
+| Classify the emotional tone of a recording | `POST /api/velma-2-emotion-batch` | [Emotion Detection](https://docs.modulate.ai/api-reference/emotion/batch?utm_source=github&utm_medium=repo&utm_campaign=infrasity_m2_repo3) |
+| Classify the speaker's accent | `POST /api/velma-2-accent-batch` | [Accent Detection](https://docs.modulate.ai/api-reference/accent/batch?utm_source=github&utm_medium=repo&utm_campaign=infrasity_m2_repo3) |
+| Identify the spoken language | `POST /api/velma-2-language-detection-batch` | [Language Detection](https://docs.modulate.ai/api-reference/language-detection/batch?utm_source=github&utm_medium=repo&utm_campaign=infrasity_m2_repo3) |
+| Find non-speech sound events (applause, dog bark, glass shattering) | `POST /api/velma-2-audio-event-classifier` | [Audio Event Detection](https://docs.modulate.ai/api-reference/audio-event-detection/batch?utm_source=github&utm_medium=repo&utm_campaign=infrasity_m2_repo3) |
+| Tell music from speech, frame by frame | `POST /api/velma-2-music-detection-batch` | [Music Detection](https://docs.modulate.ai/api-reference/music-detection/batch?utm_source=github&utm_medium=repo&utm_campaign=infrasity_m2_repo3) |
+| Fast English transcription, optional medical terms | `POST /api/velma-2-stt-batch-english-vfast` | [English Fast Transcription](https://docs.modulate.ai/api-reference/stt/batch-english-vfast?utm_source=github&utm_medium=repo&utm_campaign=infrasity_m2_repo3) |
+| Fast multilingual transcription | `POST /api/velma-2-stt-batch-multilingual-vfast` | [Multilingual Fast Transcription](https://docs.modulate.ai/api-reference/stt/batch-multilingual-vfast?utm_source=github&utm_medium=repo&utm_campaign=infrasity_m2_repo3) |
 
 Streaming (WebSocket) endpoints are not covered. A working streaming example is in [velma-browser-streaming-example](https://github.com/modulate-ai/velma-browser-streaming-example).
 
 ## Quickstart
 
-1. Get a key at https://platform.modulate.ai/signup-request. New accounts get free credits. Then export it, and never commit it:
+1. Get a key at https://platform.modulate.ai/signup-request?utm_source=github&utm_medium=repo&utm_campaign=infrasity_m2_repo3. New accounts get free credits. Then export it, and never commit it:
 
 ```bash
 export VELMA_API_KEY=your-key-here
@@ -118,14 +118,14 @@ To check that the skill loads for the right prompts, see `velma-detect-skill/eva
 
 ## Privacy and safety
 
-- Every call uploads audio to Modulate's API. Per Modulate's [FAQ](https://docs.modulate.ai/faq), self-service accounts are enrolled in model improvement unless they opt out with Modulate. Do not send audio you may not share.
+- Every call uploads audio to Modulate's API. Per Modulate's [FAQ](https://docs.modulate.ai/faq?utm_source=github&utm_medium=repo&utm_campaign=infrasity_m2_repo3), self-service accounts are enrolled in model improvement unless they opt out with Modulate. Do not send audio you may not share.
 - The API key lives only in your environment or a gitignored `.env`. The skill tells the agent never to print it.
 - Spot-check redacted output before sharing it.
 
 ## Links
 
-- [Velma docs](https://docs.modulate.ai), [authentication and limits](https://docs.modulate.ai/guides/authentication), [troubleshooting](https://docs.modulate.ai/guides/troubleshooting), [FAQ](https://docs.modulate.ai/faq), [support](https://docs.modulate.ai/support)
-- [Which API should I use?](https://docs.modulate.ai/guides/which-api), [pricing](https://www.modulate.ai/api-pricing), [Deepfake Detection overview](https://docs.modulate.ai/get-started/deepfake)
+- [Velma docs](https://docs.modulate.ai?utm_source=github&utm_medium=repo&utm_campaign=infrasity_m2_repo3), [authentication and limits](https://docs.modulate.ai/guides/authentication?utm_source=github&utm_medium=repo&utm_campaign=infrasity_m2_repo3), [troubleshooting](https://docs.modulate.ai/guides/troubleshooting?utm_source=github&utm_medium=repo&utm_campaign=infrasity_m2_repo3), [FAQ](https://docs.modulate.ai/faq?utm_source=github&utm_medium=repo&utm_campaign=infrasity_m2_repo3), [support](https://docs.modulate.ai/support?utm_source=github&utm_medium=repo&utm_campaign=infrasity_m2_repo3)
+- [Which API should I use?](https://docs.modulate.ai/guides/which-api?utm_source=github&utm_medium=repo&utm_campaign=infrasity_m2_repo3), [pricing](https://www.modulate.ai/api-pricing?utm_source=github&utm_medium=repo&utm_campaign=infrasity_m2_repo3), [Deepfake Detection overview](https://docs.modulate.ai/get-started/deepfake?utm_source=github&utm_medium=repo&utm_campaign=infrasity_m2_repo3)
 - [Agent Skills specification](https://agentskills.io/specification)
 
 ## Licence
