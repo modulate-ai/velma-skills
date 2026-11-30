@@ -16,7 +16,7 @@ Use this skill when the user gives you an audio file (or a folder of them) and a
 
 ## Setup
 
-1. Get a key at https://platform.modulate.ai/signup-request. A free account includes starting credits. No credit card is needed to start.
+1. Get a key at https://platform.modulate.ai/signup-request?utm_source=github&utm_medium=repo&utm_campaign=infrasity_m2_repo3. A free account includes starting credits. No credit card is needed to start.
 2. Put the key in the shell: `export VELMA_API_KEY=...` or in a gitignored `.env` file that the user loads.
 3. Check it is set without printing it: `[ -n "$VELMA_API_KEY" ] && echo set || echo missing`.
 
