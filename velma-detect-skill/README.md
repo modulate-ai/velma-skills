@@ -6,7 +6,7 @@ Part of [Velma Skills](../README.md). Prefer typed tools over shell commands? Se
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE) [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-spec%20valid-brightgreen.svg)](https://agentskills.io/specification)
 
-An agent skill for voice deepfake detection, AI music detection, PII/PHI redaction, transcription and more, powered by [Modulate's Velma API](https://docs.modulate.ai).
+An agent skill for voice deepfake detection, AI music detection, PII/PHI redaction, transcription and more, powered by [Modulate's Velma API](https://docs.modulate.ai?utm_source=github&utm_medium=repo&utm_campaign=infrasity_m2_repo3).
 
 Give any coding agent the ability to answer "is this voice fake?", "is this song AI-made?", "remove personal data from this recording", "transcribe this call", "what language is this?" and "how does this speaker sound?". It uses plain `curl`. No server is needed.
 
@@ -32,7 +32,7 @@ Manual copy: `git clone https://github.com/modulate-ai/velma-skills && cp -R vel
 
 ## Requirements
 
-- A Velma API key. Sign up at https://platform.modulate.ai/signup-request, then create a key on the API Keys page. New accounts get free credits.
+- A Velma API key. Sign up at https://platform.modulate.ai/signup-request?utm_source=github&utm_medium=repo&utm_campaign=infrasity_m2_repo3, then create a key on the API Keys page. New accounts get free credits.
 - `curl`. `jq` and `ffmpeg` are optional (summaries and cutting long files).
 - Export the key. Never paste it into chat or commit it:
 
@@ -106,7 +106,7 @@ Four short studio-style clips are not a benchmark. Do not tune thresholds on the
 - 100 MB per file. 3 requests in flight per model by default. Credits are separate.
 - Deepfake detection: 4 to 60 second clips work best. Under 0.5 seconds is rejected.
 - Redaction, transcription and conversation analysis take `.aac .aiff .flac .mov .mp3 .mp4 .ogg .opus .wav .webm`.
-- Audio is uploaded to Modulate's API. Read their [FAQ](https://docs.modulate.ai/faq) before sending sensitive audio.
+- Audio is uploaded to Modulate's API. Read their [FAQ](https://docs.modulate.ai/faq?utm_source=github&utm_medium=repo&utm_campaign=infrasity_m2_repo3) before sending sensitive audio.
 - Results are probability signals, not proof. Spot-check redacted output.
 
 ## Check it yourself
@@ -119,8 +119,8 @@ skills-ref validate ./velma-detect-skill
 
 ## Links
 
-- [Velma docs](https://docs.modulate.ai), [authentication and limits](https://docs.modulate.ai/guides/authentication), [troubleshooting](https://docs.modulate.ai/guides/troubleshooting), [FAQ](https://docs.modulate.ai/faq), [support](https://docs.modulate.ai/support)
-- [Which API should I use?](https://docs.modulate.ai/guides/which-api), [pricing](https://www.modulate.ai/api-pricing)
+- [Velma docs](https://docs.modulate.ai?utm_source=github&utm_medium=repo&utm_campaign=infrasity_m2_repo3), [authentication and limits](https://docs.modulate.ai/guides/authentication?utm_source=github&utm_medium=repo&utm_campaign=infrasity_m2_repo3), [troubleshooting](https://docs.modulate.ai/guides/troubleshooting?utm_source=github&utm_medium=repo&utm_campaign=infrasity_m2_repo3), [FAQ](https://docs.modulate.ai/faq?utm_source=github&utm_medium=repo&utm_campaign=infrasity_m2_repo3), [support](https://docs.modulate.ai/support?utm_source=github&utm_medium=repo&utm_campaign=infrasity_m2_repo3)
+- [Which API should I use?](https://docs.modulate.ai/guides/which-api?utm_source=github&utm_medium=repo&utm_campaign=infrasity_m2_repo3), [pricing](https://www.modulate.ai/api-pricing?utm_source=github&utm_medium=repo&utm_campaign=infrasity_m2_repo3)
 - [Agent Skills specification](https://agentskills.io/specification)
 
 ## Licence
