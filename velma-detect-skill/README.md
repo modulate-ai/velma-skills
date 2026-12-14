@@ -54,8 +54,8 @@ export VELMA_API_KEY=your-key-here
 | Which language is spoken? | `POST /api/velma-2-language-detection-batch` |
 | Are there non-speech sound events? | `POST /api/velma-2-audio-event-classifier` |
 | Is this music or speech, frame by frame? | `POST /api/velma-2-music-detection-batch` |
-| Fast English transcription, optional medical terms | `POST /api/velma-2-stt-batch-english-vfast` |
-| Fast multilingual transcription | `POST /api/velma-2-stt-batch-multilingual-vfast` |
+| Fast English transcription, optional medical terms (deprecated, 410 Gone after May 24, 2027) | `POST /api/velma-2-stt-batch-english-vfast` |
+| Fast multilingual transcription (deprecated, 410 Gone after May 24, 2027) | `POST /api/velma-2-stt-batch-multilingual-vfast` |
 
 The first five are in `SKILL.md`. The other seven are in `references/audio-analysis.md`, which the agent loads only when it needs them. Streaming (WebSocket) endpoints exist for most of these. They are not covered.
 
