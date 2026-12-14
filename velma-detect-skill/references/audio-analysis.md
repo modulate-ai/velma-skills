@@ -128,6 +128,8 @@ Caveat: probabilities per frame, not proof. The response can be large for long a
 
 ## English fast transcription
 
+Deprecated: this endpoint returns `410 Gone` after May 24, 2027. For new work use `/api/velma-2-stt-batch` (see `transcribe.md` and Modulate's [migration guide](https://docs.modulate.ai/guides/migrate-from-fast-stt)).
+
 Use for quick English-only transcripts, optionally with word times and speaker turns. It returns no emotion, accent or PII tagging.
 
 Endpoint: `POST /api/velma-2-stt-batch-english-vfast`
@@ -162,6 +164,8 @@ jq -r '.utterances[] | "[\(.start_ms / 1000 | floor)s] speaker \(.speaker): \(.t
 Caveat: English only. For other languages use multilingual fast transcription. For redaction, emotion, accent or custom vocabulary use `transcribe.md`. Medical output still needs human review before clinical use.
 
 ## Multilingual fast transcription
+
+Deprecated: this endpoint returns `410 Gone` after May 24, 2027. For new work use `/api/velma-2-stt-batch` (see `transcribe.md` and Modulate's [migration guide](https://docs.modulate.ai/guides/migrate-from-fast-stt)).
 
 Use for quick transcripts in any supported language, or when the language is unknown.
 

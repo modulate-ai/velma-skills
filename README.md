@@ -36,8 +36,10 @@ Prefer typed tools to shell commands? The companion [Velma MCP server](https://g
 | Identify the spoken language | `POST /api/velma-2-language-detection-batch` | [Language Detection](https://docs.modulate.ai/api-reference/language-detection/batch?utm_source=github&utm_medium=repo&utm_campaign=infrasity_m2_repo3) |
 | Find non-speech sound events (applause, dog bark, glass shattering) | `POST /api/velma-2-audio-event-classifier` | [Audio Event Detection](https://docs.modulate.ai/api-reference/audio-event-detection/batch?utm_source=github&utm_medium=repo&utm_campaign=infrasity_m2_repo3) |
 | Tell music from speech, frame by frame | `POST /api/velma-2-music-detection-batch` | [Music Detection](https://docs.modulate.ai/api-reference/music-detection/batch?utm_source=github&utm_medium=repo&utm_campaign=infrasity_m2_repo3) |
-| Fast English transcription, optional medical terms | `POST /api/velma-2-stt-batch-english-vfast` | [English Fast Transcription](https://docs.modulate.ai/api-reference/stt/batch-english-vfast?utm_source=github&utm_medium=repo&utm_campaign=infrasity_m2_repo3) |
-| Fast multilingual transcription | `POST /api/velma-2-stt-batch-multilingual-vfast` | [Multilingual Fast Transcription](https://docs.modulate.ai/api-reference/stt/batch-multilingual-vfast?utm_source=github&utm_medium=repo&utm_campaign=infrasity_m2_repo3) |
+| Fast English transcription, optional medical terms (deprecated) | `POST /api/velma-2-stt-batch-english-vfast` | [English Fast Transcription](https://docs.modulate.ai/api-reference/stt/batch-english-vfast?utm_source=github&utm_medium=repo&utm_campaign=infrasity_m2_repo3) |
+| Fast multilingual transcription (deprecated) | `POST /api/velma-2-stt-batch-multilingual-vfast` | [Multilingual Fast Transcription](https://docs.modulate.ai/api-reference/stt/batch-multilingual-vfast?utm_source=github&utm_medium=repo&utm_campaign=infrasity_m2_repo3) |
+
+The two Fast transcription endpoints are deprecated and return `410 Gone` after May 24, 2027. Modulate's [migration guide](https://docs.modulate.ai/guides/migrate-from-fast-stt?utm_source=github&utm_medium=repo&utm_campaign=infrasity_m2_repo3) moves them to STT Batch (`/api/velma-2-stt-batch`), which the skill already uses for "transcribe this call".
 
 Streaming (WebSocket) endpoints are not covered. A working streaming example is in [velma-browser-streaming-example](https://github.com/modulate-ai/velma-browser-streaming-example).
 
@@ -61,6 +63,32 @@ Or copy the folder by hand, for example for Claude Code: `cp -R velma-detect-ski
    - "Is `fixtures/synthetic-1.wav` a deepfake?"
    - "Redact the names and phone numbers from `fixtures/pii-speech.wav`."
    - "Transcribe `call.wav` with speaker labels and emotion."
+
+## Common questions
+
+### How do I give my coding agent a way to tell if a song is AI-generated?
+
+Install the skill ([Quickstart](#quickstart)) and ask, for example, "Is `track.mp3` AI-made music?" The agent calls Velma's AI Music Detection endpoint with `curl`, which scores vocals and instrumentals separately in 4-second windows.
+
+### Can my agent check whether a voice recording is a deepfake?
+
+Yes. Ask "Is `call.wav` a deepfake?" The agent calls Velma's synthetic voice detection endpoint and reports the verdicts and confidence as returned. They are probability signals, not proof.
+
+### Which agents does it work with?
+
+Any agent that reads the [Agent Skills](https://agentskills.io/specification) format and can run `curl`. The [skill README](./velma-detect-skill/README.md) lists each agent's skills folder and which ones were tested.
+
+### Should I use this skill or the MCP server?
+
+Use the skill when you want plain instructions and `curl`, with nothing to run. Use [velma-mcp](https://github.com/modulate-ai/velma-mcp) when your client supports MCP and you prefer typed tools. Both call the same batch API.
+
+### Does the audio leave my machine?
+
+Yes. Every call uploads the file to Modulate's API. See [Privacy and safety](#privacy-and-safety).
+
+### What does it cost?
+
+Each call is billed per hour of audio. Velma lists batch prices such as $0.25 per hour for Deepfake and Synthetic Voice Detection (minimum $0.05 per call), $0.07 for AI music detection, $0.05 for PII/PHI redaction and $0.03 for multilingual transcription ([pricing](https://www.modulate.ai/api-pricing?utm_source=github&utm_medium=repo&utm_campaign=infrasity_m2_repo3), checked 2026-12-14).
 
 ## How it works
 
