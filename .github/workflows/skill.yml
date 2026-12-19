@@ -19,3 +19,45 @@ jobs:
         run: test "$(wc -l < velma-detect-skill/SKILL.md)" -lt 500
       - name: Splitter script compiles
         run: python -m py_compile velma-detect-skill/scripts/split_redaction.py
+      - name: Trigger prompts are well formed
+        run: |
+          # run_trigger_eval.sh reads the file with jq, which is stricter than
+          # Python's json module (it rejects lone surrogates, for example).
+          jq empty velma-detect-skill/evals/trigger_prompts.json
+          python - velma-detect-skill/evals/trigger_prompts.json <<'PY'
+          import json, sys
+
+          path = sys.argv[1]
+          try:
+              with open(path, encoding="utf-8") as f:
+                  prompts = json.load(f)
+          except ValueError as e:
+              sys.exit(f"{path}: invalid JSON: {e}")
+          if not isinstance(prompts, list) or not prompts:
+              sys.exit(f"{path}: expected a non-empty JSON array")
+          errors, seen = [], set()
+          for i, p in enumerate(prompts):
+              if not isinstance(p, dict):
+                  errors.append(f"entry {i}: not an object")
+                  continue
+              pid = p.get("id")
+              if pid is None:
+                  errors.append(f"entry {i}: missing id")
+              elif not isinstance(pid, int) or isinstance(pid, bool):
+                  errors.append(f"entry {i}: id must be an integer")
+              elif pid in seen:
+                  errors.append(f"entry {i}: duplicate id {pid}")
+              else:
+                  seen.add(pid)
+              # run_trigger_eval.sh compares the jq output to "true", so a
+              # string "true" would pass there and must be rejected here.
+              if not isinstance(p.get("should_trigger"), bool):
+                  errors.append(f"entry {i}: should_trigger must be true or false")
+              prompt = p.get("prompt")
+              if not isinstance(prompt, str) or not prompt.strip():
+                  errors.append(f"entry {i}: prompt must be a non-empty string")
+          if errors:
+              sys.exit("\n".join(errors))
+          positive = sum(p["should_trigger"] for p in prompts)
+          print(f"{len(prompts)} trigger prompts: {positive} should load the skill, {len(prompts) - positive} should not")
+          PY
