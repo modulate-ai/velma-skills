@@ -23,13 +23,22 @@ def main(argv):
         print(__doc__, file=sys.stderr)
         return 2
     headers_path, body_path, out_dir = map(pathlib.Path, argv[1:])
-    lines = last_header_block(headers_path.read_text(errors="replace"))
+    input_path = headers_path
+    try:
+        headers = input_path.read_text(errors="replace")
+        input_path = body_path
+        body = input_path.read_bytes()
+    except OSError as error:
+        reason = error.strerror or str(error)
+        print("Cannot read %s: %s" % (input_path, reason), file=sys.stderr)
+        return 1
+
+    lines = last_header_block(headers)
     status = lines[0].split()[1] if lines and len(lines[0].split()) > 1 else "?"
     content_type = ""
     for line in lines[1:]:
         if line.lower().startswith("content-type:"):
             content_type = line.split(":", 1)[1].strip()
-    body = body_path.read_bytes()
 
     if status != "200" or not content_type.lower().startswith("multipart/"):
         try:
