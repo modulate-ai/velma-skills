@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- The redaction splitter reports missing or unreadable response files by path
+  instead of printing a Python traceback.
+
 ## 0.2.0
 
 - This repo now holds Agent Skills only. The MCP server moved to its own repository, `velma-mcp`.

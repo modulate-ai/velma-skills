@@ -18,6 +18,11 @@ skills-ref validate ./my-skill
 
 7. Add the skill to the table in `README.md` and a line to `CHANGELOG.md`.
 
+## Test the redaction splitter
+
+Run `python -m unittest discover -s tests -v` from the repository root. The tests
+use synthetic multipart responses and do not call the API.
+
 ## Rules for results and claims
 
 - Report what the API returned. Do not invent a pass or fail threshold.
