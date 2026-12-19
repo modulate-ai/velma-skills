@@ -39,7 +39,7 @@ Rules for the key:
 | Which language is spoken? | `/api/velma-2-language-detection-batch` | `references/audio-analysis.md` |
 | Are there sounds like applause, laughter, glass breaking, barking? | `/api/velma-2-audio-event-classifier` | `references/audio-analysis.md` |
 | Is this clip music, speech, or both, and where? | `/api/velma-2-music-detection-batch` | `references/audio-analysis.md` |
-| Quick English transcript (words times, speakers, medical terms). Deprecated: 410 Gone after May 24, 2027, prefer `/api/velma-2-stt-batch` | `/api/velma-2-stt-batch-english-vfast` | `references/audio-analysis.md` |
+| Quick English transcript (word timings, speakers, medical terms). Deprecated: 410 Gone after May 24, 2027, prefer `/api/velma-2-stt-batch` | `/api/velma-2-stt-batch-english-vfast` | `references/audio-analysis.md` |
 | Quick transcript in any language. Deprecated: 410 Gone after May 24, 2027, prefer `/api/velma-2-stt-batch` | `/api/velma-2-stt-batch-multilingual-vfast` | `references/audio-analysis.md` |
 | Got an error or a limit | any | `references/errors-and-limits.md` |
 
