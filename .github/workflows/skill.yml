@@ -19,3 +19,5 @@ jobs:
         run: test "$(wc -l < velma-detect-skill/SKILL.md)" -lt 500
       - name: Splitter script compiles
         run: python -m py_compile velma-detect-skill/scripts/split_redaction.py
+      - name: Test redaction splitter offline
+        run: python -m unittest discover -s velma-detect-skill/tests
