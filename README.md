@@ -129,7 +129,7 @@ Results are probability signals, not proof. A few short studio-style clips are n
 
 ```text
 .
-  velma-detect-skill/  SKILL.md, references/, scripts/, evals/ (trigger prompts)
+  velma-detect-skill/  SKILL.md, references/, scripts/, evals/ (trigger prompts), tests/ (offline splitter checks)
   fixtures/            shared test clips and their sources
   docs/images/         banner
   .github/workflows/   skill validation
@@ -140,6 +140,7 @@ Results are probability signals, not proof. A few short studio-style clips are n
 ```bash
 pip install "git+https://github.com/agentskills/agentskills#subdirectory=skills-ref"
 skills-ref validate ./velma-detect-skill        # skill format check
+python -m unittest discover -s velma-detect-skill/tests
 ```
 
 To check that the skill loads for the right prompts, see `velma-detect-skill/evals/`. See [`CHANGELOG.md`](./CHANGELOG.md) for what is in each release.
